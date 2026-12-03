@@ -222,7 +222,6 @@ export function Hero() {
               <a href="#program">See the program dashboard</a>
             </Button>
           </div>
-          <p className="enter-up text-[14px] text-muted-foreground">A Stellar testnet prototype for the Build Your Bridge Hackathon 2026.</p>
         </div>
         <div className="hero-art hero__art" data-enter-media>
           <HeroWindow />

@@ -2,7 +2,7 @@
 
 Landing page for intereliJ, built for the Build Your Bridge Hackathon. intereliJ lets the Indonesian diaspora fund houses of worship back home: donations in USDC are held in a per-stage Trustless Work escrow on Stellar, released once the community's approval target is met (for example 2 of 3 board members), and paid out in rupiah to the store or contractor through Gaian.
 
-Built with Next.js (static export), Tailwind v4, shadcn/ui, Motion, GSAP, NumberFlow, cobe and Hugeicons.
+Built with Next.js (static export), Tailwind v4, shadcn/ui, Motion, NumberFlow, cobe and Hugeicons.
 
 ## Running
 
@@ -23,7 +23,6 @@ Node 20 or newer.
 | Program dashboard (stage tabs that cycle on their own) | `src/components/sections/program-dashboard.tsx` | `ui/bento-card`, Motion, NumberFlow |
 | Fund flow: globe and event feed | `src/components/sections/flow-globe.tsx` | `ui/cobe-globe-cdn` (cobe), Motion, NumberFlow |
 | Governance presets (animated cards) | `src/components/sections/governance-tabs.tsx` | `ui/feature-sections`, Motion |
-| Diaspora city row | `src/components/sections/diaspora-marquee.tsx` | GSAP ScrollTrigger |
 | Donor objections (ZK) | `src/components/sections/privacy-zk.tsx` | Motion, NumberFlow |
 | FAQ and footer | `src/components/sections/static-sections.tsx` | shadcn Button |
 | Program data | `src/lib/program.ts` | |
