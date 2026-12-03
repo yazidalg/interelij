@@ -7,9 +7,9 @@ import { MAIN_ACTION } from "@/lib/program";
 
 const WORDS = [
   { href: "#program", label: "Program" },
-  { href: "#alur", label: "Alur" },
-  { href: "#tata-kelola", label: "Preset" },
-  { href: "#privasi", label: "Privasi" },
+  { href: "#flow", label: "Flow" },
+  { href: "#governance", label: "Presets" },
+  { href: "#privacy", label: "Privacy" },
   { href: "#faq", label: "FAQ" },
 ];
 
@@ -33,13 +33,13 @@ export function SiteHeader() {
     <header className="nav">
       <div className="wrap">
         <a className="skip-link" href="#top">
-          Lewati ke konten
+          Skip to content
         </a>
-        <a className="nav__logo" href="#top" aria-label="intereliJ, ke atas halaman">
+        <a className="nav__logo" href="#top" aria-label="intereliJ, back to top">
           <span className="mark-ring" aria-hidden="true" />
           intereliJ
         </a>
-        <nav className="nav__words" aria-label="Navigasi utama">
+        <nav className="nav__words" aria-label="Main navigation">
           {WORDS.map((w) => (
             <a key={w.href} href={w.href} className="u-link">
               {w.label}
@@ -56,7 +56,7 @@ export function SiteHeader() {
             className="lg:hidden"
             aria-expanded={open}
             aria-controls="menu-sheet"
-            aria-label={open ? "Tutup menu" : "Buka menu"}
+            aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

@@ -22,48 +22,48 @@ type Preset = {
 const PRESETS: Preset[] = [
   {
     id: "amanah",
-    tab: "Amanah kolektif",
-    title: "Mencairkan tiap tahap dengan 2 dari 3 pengurus",
-    body: "Untuk takmir masjid, UPZ dan LAZ yang terbiasa memutuskan dana bersama.",
-    basis: "Amanah pengurus masjid, UPZ dan LAZ",
-    groups: [{ label: "Ketua, bendahara, sekretaris", approvers: 3, target: 2 }],
-    fits: "Masjid, musala, UPZ",
+    tab: "Collective trust",
+    title: "Release each stage with 2 of 3 board members",
+    body: "For mosque boards (takmir), UPZ and LAZ that already decide on funds together.",
+    basis: "The trust (amanah) placed in mosque boards, UPZ and LAZ",
+    groups: [{ label: "Chair, treasurer, secretary", approvers: 3, target: 2 }],
+    fits: "Mosques, prayer rooms, UPZ",
   },
   {
     id: "dua-tiga",
-    tab: "2 pengumpul, 3 penyalur",
-    title: "Memisahkan penerimaan dari penyaluran",
-    body: "Penerimaan dikonfirmasi dua orang, penyaluran disetujui tiga orang yang lain.",
+    tab: "2 collectors, 3 distributors",
+    title: "Separate collecting from distributing",
+    body: "Two people confirm what comes in; three others approve what goes out.",
     basis: "Talmud, Bava Batra 8b",
     groups: [
-      { label: "Pengumpul", approvers: 2, target: 2 },
-      { label: "Penyalur", approvers: 3, target: 3 },
+      { label: "Collectors", approvers: 2, target: 2 },
+      { label: "Distributors", approvers: 3, target: 3 },
     ],
-    fits: "Komunitas Yahudi, yayasan sosial",
+    fits: "Jewish communities, social foundations",
   },
   {
     id: "tanpa-kunci",
-    tab: "Pemuka agama tanpa kunci",
-    title: "Menyerahkan kunci ke pengurus awam",
-    body: "Rohaniwan bisa memantau, tetapi persetujuan dipegang yayasan dan petugas awam.",
-    basis: "Vinaya, bhikkhu dibantu petugas awam (kappiya)",
-    groups: [{ label: "Yayasan dan petugas awam", approvers: 3, target: 2 }],
-    observer: "Rohaniwan",
-    fits: "Vihara, yayasan keagamaan",
+    tab: "Clergy without keys",
+    title: "Hand the keys to lay stewards",
+    body: "Clergy can watch, but approvals are held by the foundation and lay stewards.",
+    basis: "Vinaya: monks assisted by lay stewards (kappiya)",
+    groups: [{ label: "Foundation and lay stewards", approvers: 3, target: 2 }],
+    observer: "Clergy",
+    fits: "Buddhist viharas, religious foundations",
   },
   {
     id: "majelis",
-    tab: "Persetujuan majelis",
-    title: "Menyetujui tiap tahap lewat majelis",
-    body: "Majelis jemaat, pengempon pura atau pengurus klenteng memutuskan dengan suara terbanyak.",
-    basis: "Tata kelola gereja, pura dan klenteng",
-    groups: [{ label: "Anggota majelis", approvers: 5, target: 3 }],
-    fits: "Gereja, pura, klenteng",
+    tab: "Council approval",
+    title: "Approve each stage through a council",
+    body: "A church council, Balinese temple custodians or a Chinese temple board decide by majority vote.",
+    basis: "Governance of churches, pura and klenteng",
+    groups: [{ label: "Council members", approvers: 5, target: 3 }],
+    fits: "Churches, Hindu pura, Chinese klenteng",
   },
 ];
 
 const TICK_MS = 650;
-const HOLD = 4; // ticks the "Cair" state stays before the round starts over
+const HOLD = 4; // ticks the "Released" state stays before the round starts over
 
 /** One round of a preset: approvals light one by one, group after group, then the stage pays out. */
 function ApprovalScene({ preset, tick }: { preset: Preset; tick: number }) {
@@ -76,7 +76,7 @@ function ApprovalScene({ preset, tick }: { preset: Preset; tick: number }) {
   return (
     <div
       role="img"
-      aria-label={`${preset.tab}: ${preset.groups.map((g) => `${g.target} dari ${g.approvers} ${g.label.toLowerCase()}`).join(", lalu ")}${preset.observer ? `, ${preset.observer.toLowerCase()} sebagai pengamat` : ""}`}
+      aria-label={`${preset.tab}: ${preset.groups.map((g) => `${g.target} of ${g.approvers} ${g.label.toLowerCase()}`).join(", then ")}${preset.observer ? `, ${preset.observer.toLowerCase()} as observer` : ""}`}
       className="relative flex aspect-[4/3] flex-col justify-center gap-4 bg-surface pb-3 pt-10 bg-[radial-gradient(color-mix(in_oklab,var(--ink)_12%,transparent)_1px,transparent_1px)] px-5 [background-size:14px_14px]"
     >
       <span className="mono absolute left-4 top-3.5 text-[12px] text-muted-foreground">{preset.tab}</span>
@@ -90,7 +90,7 @@ function ApprovalScene({ preset, tick }: { preset: Preset; tick: number }) {
             className="absolute right-3 top-3 inline-flex h-6 items-center gap-1 rounded-full bg-primary px-2.5 text-[12px] font-medium text-primary-foreground"
           >
             <HugeiconsIcon icon={Tick02Icon} size={12} strokeWidth={2.5} aria-hidden="true" />
-            Cair
+            Released
           </motion.span>
         )}
       </AnimatePresence>
@@ -121,7 +121,7 @@ function ApprovalScene({ preset, tick }: { preset: Preset; tick: number }) {
                 );
               })}
               {preset.observer && (
-                <span className="ml-2 grid size-10 place-items-center rounded-full border border-dashed border-[color-mix(in_oklab,var(--ink)_35%,transparent)] text-muted-foreground" title={`${preset.observer}, pengamat`}>
+                <span className="ml-2 grid size-10 place-items-center rounded-full border border-dashed border-[color-mix(in_oklab,var(--ink)_35%,transparent)] text-muted-foreground" title={`${preset.observer}, observer`}>
                   <HugeiconsIcon icon={ViewIcon} size={16} aria-hidden="true" />
                 </span>
               )}
@@ -132,7 +132,7 @@ function ApprovalScene({ preset, tick }: { preset: Preset; tick: number }) {
           </div>
         );
       })}
-      {preset.observer && <span className="text-center text-[12px] text-muted-foreground">{preset.observer} memantau, tanpa kunci</span>}
+      {preset.observer && <span className="text-center text-[12px] text-muted-foreground">{preset.observer} watch, without keys</span>}
     </div>
   );
 }
@@ -170,11 +170,11 @@ export function GovernanceTabs() {
       meta: (
         <dl className="m-0 flex flex-col gap-1 border-t border-border pt-3">
           <div className="flex gap-2">
-            <dt className="flex-none">Cocok untuk</dt>
+            <dt className="flex-none">Fits</dt>
             <dd className="m-0 text-foreground">{p.fits}</dd>
           </div>
           <div className="flex gap-2">
-            <dt className="flex-none">Dasar</dt>
+            <dt className="flex-none">Basis</dt>
             <dd className="m-0 text-foreground">{p.basis}</dd>
           </div>
         </dl>
@@ -183,12 +183,12 @@ export function GovernanceTabs() {
   });
 
   return (
-    <section id="tata-kelola" ref={ref} aria-labelledby="tata-kelola-h">
+    <section id="governance" ref={ref} aria-labelledby="governance-h">
       <div className="wrap">
         <FeatureSections
-          headingId="tata-kelola-h"
-          heading="Preset tata kelola lintas iman"
-          subheading="Tiap komunitas sudah punya cara memutuskan dana. Preset menuliskannya ke escrow Trustless Work: siapa yang menyetujui, dan berapa yang dibutuhkan sebelum tahap cair."
+          headingId="governance-h"
+          heading="Cross-faith governance presets"
+          subheading="Every community already has its own way of deciding on funds. A preset writes it into the Trustless Work escrow: who approves, and how many approvals a stage needs before it is released."
           features={features}
         />
       </div>

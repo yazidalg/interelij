@@ -2,9 +2,9 @@ import { Button } from "@/components/ui/button";
 import { MAIN_ACTION } from "@/lib/program";
 import { FlowGlobe } from "./flow-globe";
 
-export function Alur() {
+export function Flow() {
   return (
-    <section id="alur" aria-labelledby="alur-h">
+    <section id="flow" aria-labelledby="flow-h">
       <div className="wrap">
         <FlowGlobe />
       </div>
@@ -14,13 +14,13 @@ export function Alur() {
 
 const FAQ = [
   {
-    q: "Apakah donasi ini memakai kripto?",
-    a: "Di sisi pengirim, ya: donatur di luar negeri mengirim USDC. Di Indonesia semua pembayaran tetap rupiah lewat mitra berizin, karena rupiah satu-satunya alat pembayaran yang sah.",
+    q: "Does this use crypto?",
+    a: "On the sending side, yes: donors abroad send USDC. In Indonesia every payment stays in rupiah through licensed partners, because the rupiah is the only legal tender there.",
   },
-  { q: "Apakah nama donatur terlihat?", a: "Tidak. Dashboard hanya menampilkan kode kuitansi, dan kode itu juga dipakai untuk mengecek donasi." },
-  { q: "Bagaimana kalau pengurus tidak sepakat?", a: "Dana tetap di escrow. Sebuah tahap tidak cair sebelum target persetujuannya tercapai." },
-  { q: "Bisakah dipakai untuk zakat?", a: "Belum. Zakat disalurkan lewat BAZNAS atau LAZ resmi, jadi perlu kemitraan dengan lembaga tersebut lebih dulu." },
-  { q: "Apakah sudah bisa dipakai dengan uang sungguhan?", a: "Belum. intereliJ masih berjalan di Stellar testnet sebagai prototipe hackathon." },
+  { q: "Are donor names visible?", a: "No. The dashboard shows only receipt codes, and the same code is used to check a donation." },
+  { q: "What if the board disagrees?", a: "The funds stay in escrow. A stage is not released until its approval target is met." },
+  { q: "Can it be used for zakat?", a: "Not yet. In Indonesia zakat (obligatory Islamic alms) goes through BAZNAS or an official LAZ, so a partnership with those institutions has to come first." },
+  { q: "Can it be used with real money yet?", a: "Not yet. intereliJ runs on Stellar testnet as a hackathon prototype." },
 ];
 
 export function Faq() {
@@ -28,7 +28,7 @@ export function Faq() {
     <section id="faq" className="ground-surface" aria-labelledby="faq-h">
       <div className="wrap">
         <div className="head">
-          <h2 id="faq-h">Pertanyaan tentang intereliJ</h2>
+          <h2 id="faq-h">Questions about intereliJ</h2>
         </div>
         <dl className="faq">
           {FAQ.map((f) => (
@@ -45,15 +45,15 @@ export function Faq() {
 
 const COLUMNS = [
   {
-    head: "Produk",
+    head: "Product",
     links: [
-      { href: "#program", label: "Dashboard program" },
-      { href: "#alur", label: "Alur dana" },
-      { href: "#tata-kelola", label: "Preset tata kelola" },
+      { href: "#program", label: "Program dashboard" },
+      { href: "#flow", label: "Fund flow" },
+      { href: "#governance", label: "Governance presets" },
     ],
   },
   {
-    head: "Teknologi",
+    head: "Technology",
     links: [
       { href: "https://developers.stellar.org", label: "Stellar" },
       { href: "https://docs.trustlesswork.com", label: "Trustless Work" },
@@ -61,23 +61,23 @@ const COLUMNS = [
     ],
   },
   {
-    head: "Bantuan",
+    head: "Help",
     links: [
-      { href: "#faq", label: "Pertanyaan" },
-      { href: MAIN_ACTION.href, label: "Email tim intereliJ" },
+      { href: "#faq", label: "FAQ" },
+      { href: MAIN_ACTION.href, label: "Email the intereliJ team" },
     ],
   },
 ];
 
 export function FooterClosing() {
   return (
-    <footer className="closing" id="kontak" aria-labelledby="close-h">
+    <footer className="closing" id="contact" aria-labelledby="close-h">
       <div className="wrap">
         <div className="close">
           <div className="close__head">
             <div>
-              <h2 id="close-h">Program pertama untuk rumah ibadahmu</h2>
-              <p className="mt-4 text-[18px]">Pilih preset, bagi dana ke tahap pekerjaan, lalu bagikan dashboard ke jamaah.</p>
+              <h2 id="close-h">The first program for your house of worship</h2>
+              <p className="mt-4 text-[18px]">Pick a preset, split the funds into stages of work, then share the dashboard with your congregation.</p>
             </div>
             <Button asChild>
               <a href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>
@@ -104,7 +104,7 @@ export function FooterClosing() {
               </div>
             ))}
           </div>
-          <p className="footer__legal">intereliJ © 2026 · Prototipe untuk Build Your Bridge Hackathon di Stellar testnet</p>
+          <p className="footer__legal">intereliJ © 2026 · Prototype for the Build Your Bridge Hackathon on Stellar testnet</p>
         </div>
       </div>
     </footer>

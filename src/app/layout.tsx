@@ -5,12 +5,12 @@ import "@fontsource/dm-mono/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "intereliJ: escrow donasi diaspora untuk rumah ibadah di Indonesia",
+  title: "intereliJ: diaspora donation escrow for houses of worship in Indonesia",
   description:
-    "Donasi dari luar negeri ditahan per tahap pekerjaan, cair setelah 2 dari 3 pengurus setuju, lalu dibayar dalam rupiah ke toko atau kontraktor.",
+    "Donations from abroad are held per stage of work, released once 2 of 3 board members approve, then paid in rupiah to the store or contractor.",
   openGraph: {
-    title: "intereliJ: donasi diaspora untuk rumah ibadah",
-    description: "Escrow per tahap di Stellar, persetujuan 2 dari 3 pengurus, pembayaran rupiah lewat Gaian.",
+    title: "intereliJ: diaspora giving for houses of worship",
+    description: "Per-stage escrow on Stellar, 2-of-3 board approval, rupiah payouts through Gaian.",
     type: "website",
     images: ["share.jpg"],
   },
@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // the inline script below adds m-enter before React hydrates, on purpose
-    <html lang="id" data-type="software" data-radius="soft" data-buttons="tonal" suppressHydrationWarning>
+    <html lang="en" data-type="software" data-radius="soft" data-buttons="tonal" suppressHydrationWarning>
       <head>
         {/* the hero's words wait for the entrance instead of flashing (motion.md); 700 ms at most */}
         <script

@@ -1,38 +1,50 @@
 # intereliJ: landing page
 
-Landing page intereliJ untuk Build Your Bridge Hackathon. Dibangun dengan Next.js (static export), Tailwind v4, shadcn/ui, Motion, GSAP, NumberFlow, cobe dan Hugeicons.
+Landing page for intereliJ, built for the Build Your Bridge Hackathon. intereliJ lets the Indonesian diaspora fund houses of worship back home: donations in USDC are held in a per-stage Trustless Work escrow on Stellar, released once the community's approval target is met (for example 2 of 3 board members), and paid out in rupiah to the store or contractor through Gaian.
 
-## Menjalankan
+Built with Next.js (static export), Tailwind v4, shadcn/ui, Motion, GSAP, NumberFlow, cobe and Hugeicons.
+
+## Running
 
 ```bash
 npm install
 npm run dev      # http://localhost:3000
-npm run build    # hasil statis di folder out/
+npm run build    # static output in out/
 ```
 
-Node 20 atau lebih baru.
+Node 20 or newer.
 
-## Struktur
+## Structure
 
-| Bagian | File | Library |
+| Section | File | Libraries |
 |---|---|---|
-| Header dan menu ponsel | `src/components/sections/site-header.tsx` | Motion |
-| Hero (collage) dan kartu persetujuan yang berulang | `src/components/sections/hero.tsx` | Motion, NumberFlow |
-| Dashboard program (tab tahap yang berputar sendiri) | `src/components/sections/program-dashboard.tsx` | `ui/bento-card`, Motion, NumberFlow |
-| Alur dana: globe dan feed kejadian | `src/components/sections/flow-globe.tsx` | `ui/cobe-globe-cdn` (cobe), Motion, NumberFlow |
-| Preset tata kelola (kartu beranimasi) | `src/components/sections/governance-tabs.tsx` | `ui/feature-sections`, Motion |
-| Baris kota diaspora | `src/components/sections/diaspora-marquee.tsx` | GSAP ScrollTrigger |
-| Keberatan donatur (ZK) | `src/components/sections/privacy-zk.tsx` | Motion, NumberFlow |
-| FAQ dan footer | `src/components/sections/static-sections.tsx` | shadcn Button |
-| Data program | `src/lib/program.ts` | |
-| Token desain | `src/app/globals.css` | Tailwind v4 |
+| Header and mobile menu | `src/components/sections/site-header.tsx` | Motion |
+| Hero (collage) and the looping approval card | `src/components/sections/hero.tsx` | Motion, NumberFlow |
+| Program dashboard (stage tabs that cycle on their own) | `src/components/sections/program-dashboard.tsx` | `ui/bento-card`, Motion, NumberFlow |
+| Fund flow: globe and event feed | `src/components/sections/flow-globe.tsx` | `ui/cobe-globe-cdn` (cobe), Motion, NumberFlow |
+| Governance presets (animated cards) | `src/components/sections/governance-tabs.tsx` | `ui/feature-sections`, Motion |
+| Diaspora city row | `src/components/sections/diaspora-marquee.tsx` | GSAP ScrollTrigger |
+| Donor objections (ZK) | `src/components/sections/privacy-zk.tsx` | Motion, NumberFlow |
+| FAQ and footer | `src/components/sections/static-sections.tsx` | shadcn Button |
+| Program data | `src/lib/program.ts` | |
+| Design tokens | `src/app/globals.css` | Tailwind v4 |
 
-Komponen UI ada di `src/components/ui`: button dan badge (shadcn, ditulis manual karena registry shadcn tidak bisa dijangkau dari lingkungan build), serta bento-card, cobe-globe-cdn dan feature-sections (diadaptasi dari 21st.dev). `components.json` sudah disiapkan untuk `npx shadcn add` berikutnya.
+UI components live in `src/components/ui`: button and badge (shadcn, written by hand because the shadcn registry was unreachable from the build environment), plus bento-card, cobe-globe-cdn and feature-sections (adapted from 21st.dev). `components.json` is set up for further `npx shadcn add`.
 
-## Catatan
+## Glossary
 
-- Tombol utama "Daftarkan rumah ibadah" masih memakai `mailto:daftar@interelij.example` sebagai pengganti. Ganti di `src/lib/program.ts` begitu ada alamat atau formulir sungguhan.
-- `next.config.ts` memakai `assetPrefix: "./"` hanya saat build, supaya hasil `out/` bisa dibuka dari sub-folder. Di `npm run dev` prefix itu dimatikan karena membuat halaman tidak ter-hydrate.
-- Label kota di globe memakai CSS Anchor Positioning (Chrome dan Edge terbaru); di browser lain globe tetap tampil tanpa label.
-- Semua angka di jendela produk (program, tahap, kode kuitansi) adalah data tampilan, bukan data nyata.
-- Desain mengikuti Taste Skill 2.5 (deal: palet teal-on-paper, tipe Urbanist + DM Mono, hero collage). Rencana lengkapnya di `PLAN.md`, pengecualian checker di `.taste-skill/waivers.json`.
+A few Indonesian terms are kept as they are on the page:
+
+- **Rupiah (Rp):** Indonesia's currency and its only legal tender.
+- **Amanah:** trust placed in someone to manage funds on the community's behalf.
+- **Takmir:** a mosque's board of caretakers.
+- **Zakat, BAZNAS, UPZ, LAZ:** obligatory Islamic alms, the national zakat agency, its collection units, and licensed zakat institutions.
+- **Pura, vihara, klenteng:** Balinese Hindu temple, Buddhist temple, Chinese temple.
+
+## Notes
+
+- The main button "Register a house of worship" still points to `mailto:daftar@interelij.example` as a placeholder. Replace it in `src/lib/program.ts` once a real address or form exists.
+- `next.config.ts` sets `assetPrefix: "./"` only for builds, so the `out/` folder also works from a sub-folder. It is off in `npm run dev`, where a relative prefix stops the page from hydrating.
+- The city labels on the globe use CSS Anchor Positioning (current Chrome and Edge); other browsers show the globe without them.
+- Every figure in the product windows (program, stages, receipt codes) is display data, not real data.
+- The design follows Taste Skill 2.5 (deal: teal-on-paper palette, Urbanist + DM Mono type, hero collage). The full plan is in `PLAN.md`, checker exceptions in `.taste-skill/waivers.json`.

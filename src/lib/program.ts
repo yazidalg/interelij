@@ -15,7 +15,7 @@ export type Stage = {
 };
 
 export const PROGRAM = {
-  name: "Renovasi atap",
+  name: "Roof renovation",
   raised: 39_500_000,
   donors: 14,
   target: 2,
@@ -24,65 +24,65 @@ export const PROGRAM = {
 
 export const STAGES: Stage[] = [
   {
-    id: "tahap-1",
+    id: "stage-1",
     no: 1,
-    name: "Material atap",
+    name: "Roofing materials",
     amount: 18_500_000,
     status: "cair",
     approvals: [
-      { role: "Ketua pengurus", status: "setuju", time: "12 Des, 09.14" },
-      { role: "Bendahara", status: "setuju", time: "12 Des, 10.02" },
-      { role: "Sekretaris", status: "tidak-perlu" },
+      { role: "Board chair", status: "setuju", time: "Dec 12, 09:14" },
+      { role: "Treasurer", status: "setuju", time: "Dec 12, 10:02" },
+      { role: "Secretary", status: "tidak-perlu" },
     ],
     approved: 2,
     objections: 0,
-    payout: "Dibayar ke QR toko bangunan",
+    payout: "Paid to the hardware store's QR code",
     tx: "7c3f…a91e",
-    nota: "nota-material-atap.pdf",
+    nota: "receipt-roofing-materials.pdf",
   },
   {
-    id: "tahap-2",
+    id: "stage-2",
     no: 2,
-    name: "Upah tukang",
+    name: "Builders' wages",
     amount: 12_000_000,
     status: "menunggu",
     approvals: [
-      { role: "Ketua pengurus", status: "setuju", time: "15 Des, 08.40" },
-      { role: "Bendahara", status: "menunggu" },
-      { role: "Sekretaris", status: "menunggu" },
+      { role: "Board chair", status: "setuju", time: "Dec 15, 08:40" },
+      { role: "Treasurer", status: "menunggu" },
+      { role: "Secretary", status: "menunggu" },
     ],
     approved: 1,
     objections: 1,
-    payout: "Tertahan di escrow sampai 2 persetujuan",
-    nota: "rab-upah-tukang.pdf",
+    payout: "Held in escrow until 2 approvals",
+    nota: "budget-builders-wages.pdf",
   },
   {
-    id: "tahap-3",
+    id: "stage-3",
     no: 3,
-    name: "Plafon dan cat",
+    name: "Ceiling and paint",
     amount: 9_000_000,
     status: "terkunci",
     approvals: [
-      { role: "Ketua pengurus", status: "menunggu" },
-      { role: "Bendahara", status: "menunggu" },
-      { role: "Sekretaris", status: "menunggu" },
+      { role: "Board chair", status: "menunggu" },
+      { role: "Treasurer", status: "menunggu" },
+      { role: "Secretary", status: "menunggu" },
     ],
     approved: 0,
     objections: 0,
-    payout: "Terbuka setelah tahap 2 cair",
+    payout: "Opens once stage 2 is released",
   },
 ];
 
 export const STATUS_LABEL: Record<Stage["status"], string> = {
-  cair: "Cair",
-  menunggu: "Menunggu",
-  terkunci: "Terkunci",
+  cair: "Released",
+  menunggu: "Pending",
+  terkunci: "Locked",
 };
 
-export const rupiah = (n: number) => "Rp" + n.toLocaleString("id-ID");
+export const rupiah = (n: number) => "Rp" + n.toLocaleString("en-US");
 
 export const MAIN_ACTION = {
-  label: "Daftarkan rumah ibadah",
+  label: "Register a house of worship",
   // stand-in until the client's form address exists (copy.md: a mailto on .example)
-  href: "mailto:daftar@interelij.example?subject=Pendaftaran%20rumah%20ibadah",
+  href: "mailto:daftar@interelij.example?subject=House%20of%20worship%20registration",
 };

@@ -4,12 +4,12 @@ import * as React from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const CITIES = ["Taipei", "Hong Kong", "Kuala Lumpur", "Singapura", "Riyadh", "Seoul", "Tokyo", "Dubai", "Osaka", "Kaohsiung"];
+const CITIES = ["Taipei", "Hong Kong", "Kuala Lumpur", "Singapore", "Riyadh", "Seoul", "Tokyo", "Dubai", "Osaka", "Kaohsiung"];
 
 const FACTS = [
   {
-    title: "Masuk dengan passkey",
-    body: "Sidik jari atau Face ID di ponsel, tanpa seed phrase yang harus dicatat.",
+    title: "Sign in with a passkey",
+    body: "Fingerprint or Face ID on your phone, with no seed phrase to write down.",
     ui: (
       <>
         <span className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground">
@@ -19,35 +19,35 @@ const FACTS = [
           </svg>
         </span>
         <span className="flex flex-col">
-          <span className="text-[14px] font-medium">Masuk ke intereliJ</span>
-          <span className="text-[13px] text-muted-foreground">Gunakan passkey di perangkat ini</span>
+          <span className="text-[14px] font-medium">Sign in to intereliJ</span>
+          <span className="text-[13px] text-muted-foreground">Use the passkey on this device</span>
         </span>
       </>
     ),
   },
   {
-    title: "Menyimpan kode kuitansi",
-    body: "Nama donatur tidak pernah tampil. Kode itu dipakai untuk mengecek donasi.",
+    title: "Keep a receipt code",
+    body: "Donor names never appear. The code is how you check your donation.",
     ui: (
       <span className="flex w-full items-center justify-between gap-3">
         <span className="flex flex-col">
-          <span className="text-[13px] text-muted-foreground">Kode kuitansi</span>
+          <span className="text-[13px] text-muted-foreground">Receipt code</span>
           <span className="mono text-[18px]">IJ-7K3F</span>
         </span>
-        <span className="mono text-[14px]">Rp1.250.000</span>
+        <span className="mono text-[14px]">Rp1,250,000</span>
       </span>
     ),
   },
   {
-    title: "Menanggung biaya jaringan",
-    body: "Biaya transaksi Stellar ditanggung aplikasi, jadi donatur tidak perlu punya XLM.",
+    title: "Network fees covered",
+    body: "Stellar transaction fees are paid by the app, so donors never need to hold XLM.",
     ui: (
       <span className="flex w-full items-center justify-between gap-3">
         <span className="flex flex-col">
-          <span className="text-[13px] text-muted-foreground">Biaya jaringan</span>
+          <span className="text-[13px] text-muted-foreground">Network fee</span>
           <span className="mono text-[18px]">0 XLM</span>
         </span>
-        <span className="rounded-full bg-secondary px-2.5 py-1 text-[13px]">Ditanggung aplikasi</span>
+        <span className="rounded-full bg-secondary px-2.5 py-1 text-[13px]">Paid by the app</span>
       </span>
     ),
   },
@@ -107,11 +107,11 @@ export function DiasporaMarquee() {
       <div className="wrap">
         <div className="head">
           <h2 id="diaspora-h">
-            Donasi dari kota tempat kamu bekerja. <span className="muted">Rupiahnya sampai ke kampung.</span>
+            Give from the city where you work. <span className="muted">The rupiah reaches your hometown.</span>
           </h2>
         </div>
         <div className="marquee-box" data-edge-free>
-        <p className="sr-only">Donatur bisa mengirim dari {CITIES.join(", ")} dan kota lain.</p>
+        <p className="sr-only">Donors can send from {CITIES.join(", ")} and other cities.</p>
         <div className="marquee" aria-hidden="true" data-still={still || undefined} onPointerEnter={() => hold(true)} onPointerLeave={() => hold(false)}>
           <div ref={trackRef} className="marquee__track">
             {[0, 1].map((copy) => (
@@ -124,7 +124,7 @@ export function DiasporaMarquee() {
           </div>
         </div>
           {!still && (
-            <button type="button" className="pause-disc" data-pause aria-label={paused ? "Putar baris kota" : "Jeda baris kota"} onClick={() => setPaused((p) => !p)}>
+            <button type="button" className="pause-disc" data-pause aria-label={paused ? "Play the city row" : "Pause the city row"} onClick={() => setPaused((p) => !p)}>
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 {paused ? <path d="M7 4.5v15l13-7.5z" /> : <path d="M6 4h4v16H6zM14 4h4v16h-4z" />}
               </svg>

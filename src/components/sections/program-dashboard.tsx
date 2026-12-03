@@ -14,7 +14,7 @@ const DONATIONS = [
   { code: "IJ-5TXA", amount: 750_000 },
 ];
 
-const fmt = { style: "currency", currency: "IDR", maximumFractionDigits: 0 } as const;
+const fmt = { style: "currency", currency: "IDR", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 } as const;
 
 const STAGE_ICON = { cair: CheckmarkCircle02Icon, menunggu: Clock01Icon, terkunci: SquareLock02Icon } as const;
 
@@ -27,7 +27,7 @@ function ApprovalRow({ a }: { a: Approval }) {
         <span className="text-[14px]">{a.role}</span>
       </span>
       <span className="text-right text-[13px] text-muted-foreground">
-        {a.status === "setuju" ? `Setuju · ${a.time}` : a.status === "tidak-perlu" ? "Tidak diperlukan" : "Menunggu"}
+        {a.status === "setuju" ? `Approved · ${a.time}` : a.status === "tidak-perlu" ? "Not needed" : "Pending"}
       </span>
     </li>
   );
@@ -39,18 +39,18 @@ function StagePanel({ stage }: { stage: Stage }) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-end justify-between gap-3 rounded-xl border border-border/60 bg-linear-to-br from-background to-muted/40 p-4">
         <div className="flex flex-col gap-1">
-          <span className="text-[13px] font-medium text-muted-foreground">Tahap {stage.no}</span>
+          <span className="text-[13px] font-medium text-muted-foreground">Stage {stage.no}</span>
           <span className="text-[20px] font-medium leading-none tracking-tight">{stage.name}</span>
         </div>
         <span className="mono text-[22px] leading-none">
-          <NumberFlow value={stage.amount} locales="id-ID" format={fmt} />
+          <NumberFlow value={stage.amount} locales="en-US" format={fmt} />
         </span>
         <div className="flex w-full flex-col gap-1.5">
           <div className="h-1 w-full overflow-hidden rounded-full bg-muted">
             <motion.div initial={{ width: 0 }} animate={{ width: `${Math.min(share, 100)}%` }} className="h-full rounded-full bg-primary" />
           </div>
           <span className="text-[12px] text-muted-foreground">
-            {stage.approved} dari {PROGRAM.target} persetujuan yang dibutuhkan
+            {stage.approved} of {PROGRAM.target} required approvals
           </span>
         </div>
       </div>
@@ -63,15 +63,15 @@ function StagePanel({ stage }: { stage: Stage }) {
         </ul>
         <div className="grid grid-cols-2 gap-2 md:grid-cols-1">
           <div className="rounded-xl border border-border/60 p-3">
-            <span className="block text-[12px] text-muted-foreground">Pencairan lewat Gaian</span>
+            <span className="block text-[12px] text-muted-foreground">Payout via Gaian</span>
             <span className="mt-0.5 block text-[14px] leading-snug">{stage.payout}</span>
             {stage.tx && <span className="mono mt-0.5 block text-[12px] text-muted-foreground">tx {stage.tx}</span>}
           </div>
           <div className="flex items-center justify-between gap-2 rounded-xl border border-border/60 p-3">
             <span className="flex flex-col">
-              <span className="text-[12px] text-muted-foreground">Keberatan, bukti ZK</span>
+              <span className="text-[12px] text-muted-foreground">Objections, ZK-proven</span>
               <span className="mono text-[14px]">
-                <NumberFlow value={stage.objections} /> dari {PROGRAM.donors}
+                <NumberFlow value={stage.objections} /> of {PROGRAM.donors}
               </span>
             </span>
             {stage.nota && <HugeiconsIcon icon={File01Icon} size={16} className="opacity-30" aria-hidden="true" />}
@@ -86,7 +86,7 @@ function DonationsPanel() {
   return (
     <div className="overflow-hidden rounded-xl border border-border/60">
       <div className="flex items-center justify-between border-b border-border/60 bg-muted/30 px-3 py-2">
-        <span className="text-[12px] font-semibold uppercase tracking-wider text-muted-foreground">Kode kuitansi</span>
+        <span className="text-[12px] font-semibold uppercase tracking-wider text-muted-foreground">Receipt codes</span>
         <span className="mono text-[12px] text-muted-foreground">{rupiah(PROGRAM.raised)}</span>
       </div>
       <ul className="p-1">
@@ -107,17 +107,17 @@ const TABS: BentoTab[] = [
     label: s.name,
     icon: STAGE_ICON[s.status],
     badge: STATUS_LABEL[s.status],
-    header: `Tahap ${s.no} · ${STATUS_LABEL[s.status]}`,
-    description: s.nota ? `Nota dan RAB: ${s.nota}` : "Nota dan RAB diunggah saat tahap diajukan",
+    header: `Stage ${s.no} · ${STATUS_LABEL[s.status]}`,
+    description: s.nota ? `Receipts and budget: ${s.nota}` : "Receipts and budget are uploaded when the stage is submitted",
     content: <StagePanel stage={s} />,
   })),
   {
     id: "donasi",
-    label: "Donasi masuk",
+    label: "Donations",
     icon: Wallet01Icon,
     badge: String(PROGRAM.donors),
-    header: "Donasi masuk",
-    description: "Nama donatur tidak pernah tampil, hanya kode kuitansi.",
+    header: "Incoming donations",
+    description: "Donor names never appear, only receipt codes.",
     content: <DonationsPanel />,
   },
 ];
@@ -130,19 +130,19 @@ export function ProgramDashboard() {
       <div className="wrap">
         <div className="head">
           <h2 id="program-h">
-            Dashboard publik tiap program. <span className="muted">Siapa pun bisa memeriksanya.</span>
+            A public dashboard for every program. <span className="muted">Anyone can check it.</span>
           </h2>
         </div>
         <BentoCard
           className="xl:min-h-0 xl:flex-1"
-          eyebrow={`${PROGRAM.name} · Preset Amanah kolektif`}
+          eyebrow={`${PROGRAM.name} · Collective trust preset`}
           title={
             <>
-              Terkumpul <span className="mono">{rupiah(PROGRAM.raised)}</span> dari {PROGRAM.donors} donatur. Tiap tahap cair setelah {PROGRAM.target} dari{" "}
-              {PROGRAM.approvers} pengurus setuju.
+              Raised <span className="mono">{rupiah(PROGRAM.raised)}</span> from {PROGRAM.donors} donors. Each stage is released once {PROGRAM.target} of{" "}
+              {PROGRAM.approvers} board members approve.
             </>
           }
-          windowLabel="interelij.app/renovasi-atap"
+          windowLabel="interelij.app/roof-renovation"
           tabs={TABS}
           autoPlay={4500}
         />

@@ -8,9 +8,9 @@ import { Button } from "@/components/ui/button";
 type Phase = "idle" | "proving" | "accepted" | "rejected";
 
 const POINTS = [
-  "Satu suara per donatur per tahap, dijaga nullifier.",
-  "Bukti dibuat di browser dan diverifikasi kontrak Soroban.",
-  "Bila keberatan melewati sepertiga donatur, pencairan tahap itu ditahan untuk ditinjau.",
+  "One vote per donor per stage, enforced by a nullifier.",
+  "The proof is made in the browser and verified by a Soroban contract.",
+  "If objections pass a third of donors, that stage's release is held for review.",
 ];
 
 /** The donor's objection, proven with ZK. A click runs the flow: the proof is made, the contract
@@ -37,18 +37,18 @@ export function PrivacyZK() {
   };
 
   const status: Record<Phase, string> = {
-    idle: "Bukti dibuat di perangkatmu. Identitas tidak dikirim.",
-    proving: "Membuat bukti keanggotaan donatur",
-    accepted: "Diterima kontrak Soroban. Keberatanmu terhitung.",
-    rejected: "Ditolak: nullifier ini sudah dipakai di tahap 2.",
+    idle: "The proof is made on your device. Your identity is never sent.",
+    proving: "Creating a donor membership proof",
+    accepted: "Accepted by the Soroban contract. Your objection counts.",
+    rejected: "Rejected: this nullifier was already used on stage 2.",
   };
 
   return (
-    <section id="privasi" className="ground-surface" aria-labelledby="privasi-h">
+    <section id="privacy" className="ground-surface" aria-labelledby="privacy-h">
       <div className="wrap">
         <div className="head">
-          <h2 id="privasi-h">
-            Keberatan donatur dengan bukti ZK. <span className="muted">Identitasnya tetap tersembunyi.</span>
+          <h2 id="privacy-h">
+            Donor objections with ZK proofs. <span className="muted">Identities stay hidden.</span>
           </h2>
         </div>
         <div className="split fill">
@@ -61,22 +61,22 @@ export function PrivacyZK() {
               ))}
             </ul>
             <p className="mt-6 text-[16px]">
-              Anonimitasnya tumbuh seiring jumlah donatur: dengan lima donatur, perlindungannya masih tipis.
+              Anonymity grows with the number of donors: with only five donors, the protection is still thin.
             </p>
           </div>
           <div className="zk-panel" data-ui>
-            <p className="text-[13px] font-medium text-muted-foreground">Tahap 2 · Upah tukang</p>
-            <p className="mt-1 text-[20px] font-medium tracking-tight">Keberatan terverifikasi</p>
+            <p className="text-[13px] font-medium text-muted-foreground">Stage 2 · Builders' wages</p>
+            <p className="mt-1 text-[20px] font-medium tracking-tight">Verified objections</p>
             <p className="mono mt-5 text-[38px] leading-none max-sm:text-[28px]">
-              <NumberFlow value={count} /> <span className="text-[18px] text-muted-foreground">dari {donors} donatur</span>
+              <NumberFlow value={count} /> <span className="text-[18px] text-muted-foreground">of {donors} donors</span>
             </p>
             <div className="relative mt-5 h-2.5 rounded-full bg-secondary" aria-hidden="true">
               <motion.div className="h-full rounded-full bg-primary" animate={{ width: `${(count / donors) * 100}%` }} transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }} />
               <span className="absolute -top-1.5 h-[22px] w-0.5 bg-foreground" style={{ left: `${(limit / donors) * 100}%` }} />
             </div>
-            <p className="mt-2 text-[14px] text-muted-foreground">Batas peninjauan: {limit} keberatan, sepertiga donatur</p>
+            <p className="mt-2 text-[14px] text-muted-foreground">Review threshold: {limit} objections, a third of donors</p>
             <Button variant="secondary" className="mt-6 w-full" onClick={object} disabled={phase === "proving"}>
-              Kirim keberatan anonim
+              Send an anonymous objection
             </Button>
             <div className="mt-4 flex min-h-11 items-center gap-2.5 text-[15px]" role="status" aria-live="polite">
               <AnimatePresence mode="wait" initial={false}>

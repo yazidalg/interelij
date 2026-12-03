@@ -89,7 +89,7 @@ const BentoCard = ({ eyebrow, title, tabs, windowLabel = "Workspace", autoPlay, 
             </div>
 
             <div className="flex flex-1 overflow-hidden">
-              <div className="flex w-14 flex-none flex-col gap-1 border-r border-border/30 bg-muted/5 p-2 pt-5 sm:w-52">
+              <div className="flex w-14 flex-none flex-col gap-1 border-r border-border/30 bg-muted/5 p-2 pt-5 sm:w-60">
                 <LayoutGroup>
                   {tabs.map((tab) => {
                     const isActive = activeTab.id === tab.id;

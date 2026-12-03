@@ -269,7 +269,7 @@ footer.closing > .wrap { justify-content: space-between; gap: var(--s-7); }
 
 /* ---- phone: sections that stack past one screen take two */
 @media (max-width: 639px) {
-  #tata-kelola, #privasi, #faq, #diaspora { --hm: 2; }
+  #governance, #privacy, #faq, #diaspora { --hm: 2; }
 }
 
 .fact-ui { display: flex; align-items: center; gap: var(--s-3); min-height: 72px; padding: var(--s-3) var(--s-4); margin-bottom: var(--s-4); border-radius: var(--r-md); background: #fff; border: 1px solid var(--line); }

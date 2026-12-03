@@ -8,7 +8,7 @@ import { Exchange01Icon, QrCodeIcon, SquareLock02Icon, UserGroupIcon, Wallet01Ic
 import { GlobeCdn, type CdnArc, type CdnMarker } from "@/components/ui/cobe-globe-cdn";
 import { PROGRAM, STAGES } from "@/lib/program";
 
-/** #alur in one card: the copy and the program's figures beside a globe of the diaspora cities, with a
+/** #flow in one card: the copy and the program's figures beside a globe of the diaspora cities, with a
  *  feed of the flow's events (donation, escrow, approvals, Gaian, the shop's QR) sliding in at its foot.
  *  A donation swells its city on the globe; a payout swells Indonesia. The feed runs while the card is
  *  on screen and stands still under reduced motion. */
@@ -36,25 +36,25 @@ type Field = { text: string; mono?: boolean; dot?: boolean };
 type FlowEvent = { title: string; icon: React.ComponentProps<typeof HugeiconsIcon>["icon"]; fields: Field[]; pulse: string };
 
 const donation = (city: City, code: string, amount: string): FlowEvent => ({
-  title: "Donasi masuk",
+  title: "Donation received",
   icon: Wallet01Icon,
   fields: [{ text: CITIES[city].name, dot: true }, { text: `${code} · ${amount}`, mono: true }],
   pulse: city,
 });
 
 const EVENTS: FlowEvent[] = [
-  donation("tpe", "IJ-7K3F", "Rp1.250.000"),
-  { title: "Dikunci di escrow", icon: SquareLock02Icon, fields: [{ text: "Trustless Work · tahap 2" }], pulse: "tpe" },
-  donation("ruh", "IJ-2M9Q", "Rp500.000"),
-  donation("hkg", "IJ-8D4V", "Rp2.000.000"),
-  { title: "Pengurus setuju", icon: UserGroupIcon, fields: [{ text: "Ketua pengurus · 1 dari 3" }], pulse: "home" },
-  donation("tyo", "IJ-5TXA", "Rp750.000"),
-  { title: "Pengurus setuju", icon: UserGroupIcon, fields: [{ text: "Bendahara · 2 dari 3" }], pulse: "home" },
-  { title: "USDC ke rupiah", icon: Exchange01Icon, fields: [{ text: "Gaian · Rp18.500.000", mono: true }], pulse: "home" },
-  { title: "Dibayar ke QR toko", icon: QrCodeIcon, fields: [{ text: "Toko bangunan" }, { text: "tx 7c3f…a91e", mono: true }], pulse: "home" },
-  donation("kul", "IJ-3HRW", "Rp1.000.000"),
-  donation("dxb", "IJ-6NBE", "Rp400.000"),
-  donation("sel", "IJ-9PLC", "Rp600.000"),
+  donation("tpe", "IJ-7K3F", "Rp1,250,000"),
+  { title: "Locked in escrow", icon: SquareLock02Icon, fields: [{ text: "Trustless Work · stage 2" }], pulse: "tpe" },
+  donation("ruh", "IJ-2M9Q", "Rp500,000"),
+  donation("hkg", "IJ-8D4V", "Rp2,000,000"),
+  { title: "Board approval", icon: UserGroupIcon, fields: [{ text: "Board chair · 1 of 3" }], pulse: "home" },
+  donation("tyo", "IJ-5TXA", "Rp750,000"),
+  { title: "Board approval", icon: UserGroupIcon, fields: [{ text: "Treasurer · 2 of 3" }], pulse: "home" },
+  { title: "USDC to rupiah", icon: Exchange01Icon, fields: [{ text: "Gaian · Rp18,500,000", mono: true }], pulse: "home" },
+  { title: "Paid to store QR", icon: QrCodeIcon, fields: [{ text: "Hardware store" }, { text: "tx 7c3f…a91e", mono: true }], pulse: "home" },
+  donation("kul", "IJ-3HRW", "Rp1,000,000"),
+  donation("dxb", "IJ-6NBE", "Rp400,000"),
+  donation("sel", "IJ-9PLC", "Rp600,000"),
 ];
 
 const VISIBLE = 4;
@@ -64,7 +64,7 @@ const INK: [number, number, number] = [6 / 255, 82 / 255, 92 / 255];
 // cobe faces longitude 3π/2 − phi: start just east of Indonesia so the spin carries the view west
 const START_PHI = (3 * Math.PI) / 2 - (125 * Math.PI) / 180;
 
-const fmt = { style: "currency", currency: "IDR", maximumFractionDigits: 0 } as const;
+const fmt = { style: "currency", currency: "IDR", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 } as const;
 const paid = STAGES.filter((s) => s.status === "cair").reduce((n, s) => n + s.amount, 0);
 
 function EventCard({ ev }: { ev: FlowEvent }) {
@@ -89,6 +89,8 @@ function EventCard({ ev }: { ev: FlowEvent }) {
 export function FlowGlobe() {
   const cardRef = React.useRef<HTMLDivElement>(null);
   const [inView, setInView] = React.useState(false);
+  // the figures count up the first time the card is seen, and stay
+  const [counted, setCounted] = React.useState(false);
   const [still, setStill] = React.useState(false);
   // newest first; `n` counts every event shown so each card keeps its own key across loops
   const [feed, setFeed] = React.useState(() => Array.from({ length: VISIBLE }, (_, i) => ({ n: VISIBLE - 1 - i })));
@@ -96,7 +98,13 @@ export function FlowGlobe() {
 
   React.useEffect(() => {
     setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    const io = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold: 0.3 });
+    const io = new IntersectionObserver(
+      ([e]) => {
+        setInView(e.isIntersecting);
+        if (e.isIntersecting) setCounted(true);
+      },
+      { threshold: 0.3 },
+    );
     if (cardRef.current) io.observe(cardRef.current);
     return () => io.disconnect();
   }, []);
@@ -115,7 +123,7 @@ export function FlowGlobe() {
     if (newest >= VISIBLE) setPulse({ id: EVENTS[newest % EVENTS.length].pulse, at: newest });
   }, [newest]);
 
-  const shown = inView || still;
+  const shown = counted || still;
 
   return (
     <div
@@ -125,22 +133,22 @@ export function FlowGlobe() {
     >
       <div className="relative z-10 flex flex-col gap-8">
         <div className="flex flex-col gap-4">
-          <h2 id="alur-h" className="text-[clamp(30px,3.3vw,44px)]">
-            Dana bergerak per tahap. <span className="muted">Tidak ada yang bisa mencairkannya sendirian.</span>
+          <h2 id="flow-h" className="text-[clamp(30px,3.3vw,44px)]">
+            Funds move stage by stage. <span className="muted">No one can release them alone.</span>
           </h2>
           <p className="max-w-[48ch] text-[17px] leading-relaxed text-muted-foreground">
-            USDC dari donatur dikunci di kontrak escrow Trustless Work. Setelah target persetujuan tercapai, Gaian mengubahnya menjadi rupiah dan membayar ke QR toko.
+            USDC from donors is locked in a Trustless Work escrow contract. Once the approval target is met, Gaian converts it to rupiah and pays the store's QR code.
           </p>
         </div>
         <dl className="m-0 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-1">
           {[
-            { label: "Terkumpul di escrow", value: <NumberFlow value={shown ? PROGRAM.raised : 0} locales="id-ID" format={fmt} /> },
-            { label: "Sudah cair ke toko", value: <NumberFlow value={shown ? paid : 0} locales="id-ID" format={fmt} /> },
+            { label: "Held in escrow", value: <NumberFlow value={shown ? PROGRAM.raised : 0} locales="en-US" format={fmt} /> },
+            { label: "Released to stores", value: <NumberFlow value={shown ? paid : 0} locales="en-US" format={fmt} /> },
             {
-              label: "Persetujuan per tahap",
+              label: "Approvals per stage",
               value: (
                 <>
-                  <NumberFlow value={shown ? PROGRAM.target : 0} /> dari {PROGRAM.approvers}
+                  <NumberFlow value={shown ? PROGRAM.target : 0} /> of {PROGRAM.approvers}
                 </>
               ),
             },
@@ -157,7 +165,7 @@ export function FlowGlobe() {
         <div
           className="absolute left-1/2 top-1/2 w-[min(100%,560px)] -translate-x-1/2 -translate-y-1/2 max-sm:top-0 max-sm:w-[min(100%,360px)] max-sm:translate-y-0"
           role="img"
-          aria-label="Peta donasi: donatur di Taipei, Riyadh, Hong Kong, Tokyo, Kuala Lumpur, Dubai, dan Seoul mengirim USDC ke escrow untuk rumah ibadah di Indonesia"
+          aria-label="Donation map: donors in Taipei, Riyadh, Hong Kong, Tokyo, Kuala Lumpur, Dubai and Seoul send USDC to escrow for houses of worship in Indonesia"
         >
           <GlobeCdn
             markers={MARKERS}
@@ -175,7 +183,7 @@ export function FlowGlobe() {
         </div>
 
         <ol
-          aria-label="Contoh kejadian di alur dana"
+          aria-label="Sample events in the fund flow"
           className="absolute bottom-0 right-0 m-0 flex h-[220px] w-[210px] list-none flex-col gap-2 overflow-hidden p-0 [mask-image:linear-gradient(to_bottom,#000_62%,transparent)] sm:h-[300px] sm:w-[250px] lg:-right-4"
         >
           <AnimatePresence initial={false} mode="popLayout">

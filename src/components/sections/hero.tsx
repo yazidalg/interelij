@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MAIN_ACTION, PROGRAM, STAGES, STATUS_LABEL, rupiah } from "@/lib/program";
 
-const H1 = "Donasi diaspora untuk rumah ibadah di Indonesia";
+const H1 = "Diaspora giving for houses of worship in Indonesia";
 
 /** The hero's entrance (motion.md): the h1 rises line by line out of word masks, then the lead,
  *  the buttons and the proof line fade up 12px; the window settles from .98. Once, on load. */
@@ -61,7 +61,7 @@ function EnterWords({ text }: { text: string }) {
 
 /** The hero's one timed loop: the result card. Finished first, holds, then its three steps arrive
  *  0.7 s apart and it holds again (4 s a cycle). Restarts when the pointer enters; a pause disc. */
-const STEPS = ["Ketua pengurus menyetujui", "Bendahara menyetujui", "Rp18.500.000 dibayar ke QR toko bangunan"];
+const STEPS = ["Board chair approves", "Treasurer approves", "Rp18,500,000 paid to the hardware store's QR code"];
 
 function ResultCard() {
   const [step, setStep] = React.useState(3);
@@ -108,8 +108,8 @@ function ResultCard() {
   return (
     <div className="hero-card ly-piece" data-ui onPointerEnter={restart} onFocus={restart}>
       <div className="flex items-baseline justify-between gap-3">
-        <p className="text-[15px] font-medium">Tahap 1 · Material atap</p>
-        <p className="mono text-[13px] text-muted-foreground" aria-label={`${Math.min(step, 2)} dari 2 persetujuan`}>
+        <p className="text-[15px] font-medium">Stage 1 · Roofing materials</p>
+        <p className="mono text-[13px] text-muted-foreground" aria-label={`${Math.min(step, 2)} of 2 approvals`}>
           <NumberFlow value={Math.min(step, 2)} />/2
         </p>
       </div>
@@ -141,7 +141,7 @@ function ResultCard() {
         type="button"
         className="pause-disc"
         data-pause
-        aria-label={paused ? "Putar animasi" : "Jeda animasi"}
+        aria-label={paused ? "Play animation" : "Pause animation"}
         onClick={() => setPaused((p) => !p)}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -154,14 +154,14 @@ function ResultCard() {
 
 function HeroWindow() {
   return (
-    <div className="hero-window hero__window" role="img" aria-label="Dashboard program Renovasi atap: tiga tahap, tahap 1 sudah cair, tahap 2 menunggu persetujuan, tahap 3 terkunci">
+    <div className="hero-window hero__window" role="img" aria-label="Roof renovation program dashboard: three stages, stage 1 released, stage 2 awaiting approval, stage 3 locked">
       <div className="flex items-center justify-between gap-4 border-b border-border px-6 py-4">
         <div>
           <p className="text-[13px] text-muted-foreground">Program</p>
           <p className="text-[18px] font-medium tracking-tight">{PROGRAM.name}</p>
         </div>
         <div className="text-right">
-          <p className="text-[13px] text-muted-foreground">Terkumpul dari {PROGRAM.donors} donatur</p>
+          <p className="text-[13px] text-muted-foreground">Raised from {PROGRAM.donors} donors</p>
           <p className="mono text-[16px]">{rupiah(PROGRAM.raised)}</p>
         </div>
       </div>
@@ -172,7 +172,7 @@ function HeroWindow() {
             <span className="min-w-0 flex-1">
               <span className="block text-[15px] font-medium">{s.name}</span>
               <span className="block text-[13px] text-muted-foreground">
-                {s.approved} dari {PROGRAM.target} persetujuan
+                {s.approved} of {PROGRAM.target} approvals
               </span>
             </span>
             <span className="mono text-[14px] max-sm:hidden">{rupiah(s.amount)}</span>
@@ -182,9 +182,9 @@ function HeroWindow() {
       </ul>
       <div className="flex items-start justify-between gap-6 px-6 py-4">
         <div>
-          <p className="text-[13px] text-muted-foreground">Donasi masuk</p>
+          <p className="text-[13px] text-muted-foreground">Incoming donations</p>
           <ul className="mt-1">
-            {["IJ-7K3F · Rp1.250.000", "IJ-2M9Q · Rp500.000", "IJ-8D4V · Rp2.000.000"].map((d) => (
+            {["IJ-7K3F · Rp1,250,000", "IJ-2M9Q · Rp500,000", "IJ-8D4V · Rp2,000,000"].map((d) => (
               <li key={d} className="mono text-[14px] leading-7">
                 {d}
               </li>
@@ -192,8 +192,8 @@ function HeroWindow() {
           </ul>
         </div>
         <div className="text-right">
-          <p className="text-[13px] text-muted-foreground">Keberatan di tahap 2</p>
-          <p className="mono text-[14px] leading-7">1 dari 14</p>
+          <p className="text-[13px] text-muted-foreground">Objections on stage 2</p>
+          <p className="mono text-[14px] leading-7">1 of 14</p>
         </div>
       </div>
     </div>
@@ -212,17 +212,17 @@ export function Hero() {
             <EnterWords text={H1} />
           </h1>
           <p className="lead enter-up">
-            Donasi ditahan per tahap pekerjaan dan baru cair setelah 2 dari 3 pengurus setuju. Rupiahnya dibayar langsung ke toko atau kontraktor.
+            Donations are held per stage of work and released only once 2 of 3 board members approve. The rupiah goes straight to the store or contractor.
           </p>
           <div className="enter-up flex flex-wrap gap-3">
             <Button asChild>
               <a href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>
             </Button>
             <Button asChild variant="secondary">
-              <a href="#program">Lihat dashboard program</a>
+              <a href="#program">See the program dashboard</a>
             </Button>
           </div>
-          <p className="enter-up text-[14px] text-muted-foreground">Prototipe di Stellar testnet untuk Build Your Bridge Hackathon 2026.</p>
+          <p className="enter-up text-[14px] text-muted-foreground">A Stellar testnet prototype for the Build Your Bridge Hackathon 2026.</p>
         </div>
         <div className="hero-art hero__art" data-enter-media>
           <HeroWindow />
