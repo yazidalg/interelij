@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, LayoutGroup } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { cn } from "@/lib/utils";
 
@@ -90,7 +90,6 @@ const BentoCard = ({ eyebrow, title, tabs, windowLabel = "Workspace", autoPlay, 
 
             <div className="flex flex-1 overflow-hidden">
               <div className="flex w-14 flex-none flex-col gap-1 border-r border-border/30 bg-muted/5 p-2 pt-5 sm:w-60">
-                <LayoutGroup>
                   {tabs.map((tab) => {
                     const isActive = activeTab.id === tab.id;
 
@@ -121,13 +120,6 @@ const BentoCard = ({ eyebrow, title, tabs, windowLabel = "Workspace", autoPlay, 
                           </span>
                         )}
 
-                        {isActive && (
-                          <motion.div
-                            layoutId="sidebar-pill"
-                            className="absolute left-0 z-30 h-4 w-[2px] rounded-full border border-primary/20 bg-primary"
-                            transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                          />
-                        )}
                         {isActive && playing && (
                           <span
                             key={activeTab.id}
@@ -140,17 +132,9 @@ const BentoCard = ({ eyebrow, title, tabs, windowLabel = "Workspace", autoPlay, 
                             }}
                           />
                         )}
-                        {isActive && (
-                          <motion.div
-                            layoutId="backgroundIndicator"
-                            className="absolute inset-0 rounded-lg border border-border/40 bg-muted"
-                            transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                          />
-                        )}
                       </button>
                     );
                   })}
-                </LayoutGroup>
               </div>
 
               <div className="relative flex flex-1 flex-col gap-4 overflow-hidden bg-background p-5 pr-9 pt-6 sm:pr-32">
