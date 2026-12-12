@@ -81,8 +81,18 @@ export const STATUS_LABEL: Record<Stage["status"], string> = {
 
 export const rupiah = (n: number) => "Rp" + n.toLocaleString("en-US");
 
+/** The intereliJ app: a separate repo and Vercel project. Override at build time with NEXT_PUBLIC_APP_URL. */
+export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? "https://app.interelij.com").replace(/\/$/, "");
+/** The seeded demo program on testnet (Masjid Al-Ikhlas renovation). */
+const DEMO_PROGRAM_ID = process.env.NEXT_PUBLIC_DEMO_PROGRAM_ID ?? "rju56dze";
+
 export const MAIN_ACTION = {
   label: "Register a house of worship",
-  // stand-in until the client's form address exists (copy.md: a mailto on .example)
-  href: "mailto:daftar@interelij.example?subject=House%20of%20worship%20registration",
+  // Stewards sign in with Freighter on this page, then fill in the program form.
+  href: `${APP_URL}/programs/new`,
+};
+
+export const LIVE_PROGRAM = {
+  label: "See a live program",
+  href: `${APP_URL}/programs/${DEMO_PROGRAM_ID}`,
 };

@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import NumberFlow from "@number-flow/react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { MAIN_ACTION, PROGRAM, STAGES, STATUS_LABEL, rupiah } from "@/lib/program";
+import { LIVE_PROGRAM, MAIN_ACTION, PROGRAM, STAGES, STATUS_LABEL, rupiah } from "@/lib/program";
 
 const H1 = "Diaspora giving for houses of worship in Indonesia";
 
@@ -219,7 +219,7 @@ export function Hero() {
               <a href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>
             </Button>
             <Button asChild variant="secondary">
-              <a href="#program">See the program dashboard</a>
+              <a href={LIVE_PROGRAM.href}>{LIVE_PROGRAM.label}</a>
             </Button>
           </div>
         </div>
