@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { MAIN_ACTION } from "@/lib/program";
 import { FlowGlobe } from "./flow-globe";
 
@@ -79,9 +78,6 @@ export function FooterClosing() {
               <h2 id="close-h">The first program for your house of worship</h2>
               <p className="mt-4 text-[18px]">Pick a preset, split the funds into stages of work, then share the dashboard with your congregation.</p>
             </div>
-            <Button asChild>
-              <a href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>
-            </Button>
           </div>
           <p className="close__name" aria-hidden="true">
             intereliJ
