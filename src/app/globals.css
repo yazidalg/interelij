@@ -169,6 +169,11 @@ html.m-enter:not(.m-enter-done) [data-enter] .enter-word > span { transform: tra
 html.m-enter:not(.m-enter-done) [data-enter] .enter-up { opacity: 0; transform: translateY(12px); }
 .enter-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .enter-word > span { display: inline-block; will-change: transform; }
+/* the headline's rolling country: every name stacked in one cell (the hidden ones hold the widest width), clipped */
+.roll { display: inline-grid; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.roll > * { grid-area: 1 / 1; white-space: nowrap; }
+.roll__size { visibility: hidden; }
+.roll__word { display: inline-block; will-change: transform; }
 
 /* ---------------------------------------------------------------- reduced motion: everything rests */
 @media (prefers-reduced-motion: reduce) {
@@ -232,32 +237,15 @@ main > section.hero > .wrap > .hero-text.hero__grid { display: grid; grid-templa
 }
 @media (max-width: 639px) { .zk-panel { padding: var(--s-5); } }
 
-/* ---- logo philosophy: the sage signature card span-5, the three ideas span-6 from column 7 */
-main > section#beads { height: auto; min-height: 100vh; min-height: 100svh; }
-.beads { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-7); align-items: stretch; }
-.beads__card { grid-column: 1 / span 5; margin: 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-6);
-  background: var(--brand-sage); border-radius: var(--r-lg); padding: var(--s-6); min-height: 520px; }
-.beads__card > .label { text-transform: uppercase; letter-spacing: .04em; font-size: 12px; }
-.beads__sign { display: flex; flex-direction: column; align-items: center; gap: var(--s-6); }
-.beads__mark { width: min(200px, 48%); height: auto; }
-.beads__word { font: var(--display-weight) clamp(44px, 5vw, 68px)/1 var(--font-display); letter-spacing: -0.02em; }
-.beads__line { text-align: center; font-size: 18px; }
-.beads__text { grid-column: 7 / span 6; display: flex; flex-direction: column; }
-.beads__text .head { margin-bottom: var(--s-6); }
-.beads__points { list-style: none; margin: 0; padding: 0; }
-.beads__points li { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-5) 0; border-top: 1px solid var(--line); }
-.beads__points h3 { font-size: var(--t-h3); line-height: 1.2; letter-spacing: -0.02em; }
-.beads__states { list-style: none; margin: var(--s-5) 0 0; padding: var(--s-5) 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+/* ---- the bead states strip (faith, unity, connectivity): one row, as tall as its content */
+main > section#beads { height: auto; min-height: 0; padding: var(--s-8) 0; }
+.beads__states { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
 .beads__states li { display: flex; align-items: center; gap: var(--s-3); }
 .beads__states li > span { display: flex; flex-direction: column; font-size: var(--t-small); line-height: 1.35; }
 .beads__states b { font-weight: 500; font-size: var(--t-body); }
 .beads__state { width: 44px; height: 44px; flex: none; }
-@media (max-width: 1023px) {
-  .beads__card, .beads__text { grid-column: 1 / -1; }
-  .beads__card { min-height: 0; }
-}
 @media (max-width: 639px) {
-  .beads__card { padding: var(--s-5); }
+  main > section#beads { padding: var(--s-7) 0; }
   .beads__states { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
 }
 

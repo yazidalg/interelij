@@ -137,7 +137,7 @@ export function FlowGlobe() {
             Funds move stage by stage. <span className="muted">No one can release them alone.</span>
           </h2>
           <p className="max-w-[48ch] text-[17px] leading-relaxed text-muted-foreground">
-            USDC from donors is locked in a Trustless Work escrow contract. Once the approval target is met, Gaian converts it to rupiah and pays the store's QR code.
+            USDC from donors is locked in a Trustless Work escrow contract. Once the approval target is met, a licensed payout partner converts it to local currency and pays the store's QR code (today Gaian, in rupiah).
           </p>
         </div>
         <dl className="m-0 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-3 lg:grid-cols-1">
@@ -165,7 +165,7 @@ export function FlowGlobe() {
         <div
           className="absolute left-1/2 top-1/2 w-[min(100%,560px)] -translate-x-1/2 -translate-y-1/2 max-sm:top-0 max-sm:w-[min(100%,360px)] max-sm:translate-y-0"
           role="img"
-          aria-label="Donation map: donors in Taipei, Riyadh, Hong Kong, Tokyo, Kuala Lumpur, Dubai and Seoul send USDC to escrow for houses of worship in Indonesia"
+          aria-label="Donation map: donors in Taipei, Riyadh, Hong Kong, Tokyo, Kuala Lumpur, Dubai and Seoul send USDC to escrow for houses of worship in Asia Pacific"
         >
           <GlobeCdn
             markers={MARKERS}

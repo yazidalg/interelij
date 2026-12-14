@@ -15,11 +15,11 @@ export function Flow() {
 const FAQ = [
   {
     q: "Does this use crypto?",
-    a: "On the sending side, yes: donors abroad send USDC. In Indonesia every payment stays in rupiah through licensed partners, because the rupiah is the only legal tender there.",
+    a: "On the sending side, yes: donors abroad send USDC. On the receiving side every payment stays in the local currency through licensed partners, because that is the legal tender where the house of worship is. Today payouts run in rupiah, in Indonesia.",
   },
   { q: "Are donor names visible?", a: "No. The dashboard shows only receipt codes, and the same code is used to check a donation." },
   { q: "What if the board disagrees?", a: "The funds stay in escrow. A stage is not released until its approval target is met." },
-  { q: "Can it be used for zakat?", a: "Not yet. In Indonesia zakat (obligatory Islamic alms) goes through BAZNAS or an official LAZ, so a partnership with those institutions has to come first." },
+  { q: "Can it be used for zakat?", a: "Not yet. Zakat (obligatory Islamic alms) is regulated in several Asia Pacific countries. In Indonesia it goes through BAZNAS or an official LAZ, so a partnership with those institutions has to come first." },
   { q: "Can it be used with real money yet?", a: "Not yet. intereliJ runs on Stellar testnet as a hackathon prototype." },
 ];
 

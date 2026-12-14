@@ -176,7 +176,7 @@ function EscrowCard() {
   const steps = [
     { icon: UserGroupIcon, label: "Approvers" },
     { icon: SquareLock02Icon, label: "Escrow" },
-    { icon: Exchange01Icon, label: "Rupiah" },
+    { icon: Exchange01Icon, label: "Local currency" },
   ];
   return (
     <Card className="flex h-full flex-col">
