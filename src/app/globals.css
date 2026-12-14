@@ -20,6 +20,8 @@
 
   /* the lit ground (sage) for the hero's art frame */
   --ground-bg: #cdd6c6; --ground-surface: #dce3d6; --ground-ink: #262d24;
+  /* the logo's second colour (brand foundation 01) */
+  --brand-sage: #d9e3d1;
 
   --bg: var(--p-bg); --surface: var(--p-surface); --ink: var(--p-ink); --muted: var(--p-muted);
   --action: var(--p-action); --action-ink: var(--p-action-ink);
@@ -141,8 +143,8 @@ header.nav {
 header.nav > .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); position: relative; }
 .nav__logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: var(--display-weight) 20px/1 var(--font-display); letter-spacing: -0.02em; color: var(--ink); min-height: 44px; }
 .mark-ring { width: 22px; height: 22px; flex: none; background: var(--ink);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z'/%3E%3C/svg%3E") center / contain no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z'/%3E%3C/svg%3E") center / contain no-repeat; }
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5.5 -0.5 271 271'%3E%3Ccircle cx='130' cy='31.9' r='31.9'/%3E%3Ccircle cx='190.6' cy='51.6' r='31.9'/%3E%3Ccircle cx='228.1' cy='103.2' r='31.9'/%3E%3Ccircle cx='228.1' cy='166.9' r='31.9'/%3E%3Ccircle cx='190.6' cy='218.5' r='31.9'/%3E%3Ccircle cx='130' cy='238.2' r='31.9'/%3E%3Ccircle cx='69.4' cy='218.5' r='31.9'/%3E%3Ccircle cx='31.9' cy='166.9' r='31.9'/%3E%3Ccircle cx='31.9' cy='103.2' r='31.9'/%3E%3Ccircle cx='69.4' cy='51.6' r='31.9'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-5.5 -0.5 271 271'%3E%3Ccircle cx='130' cy='31.9' r='31.9'/%3E%3Ccircle cx='190.6' cy='51.6' r='31.9'/%3E%3Ccircle cx='228.1' cy='103.2' r='31.9'/%3E%3Ccircle cx='228.1' cy='166.9' r='31.9'/%3E%3Ccircle cx='190.6' cy='218.5' r='31.9'/%3E%3Ccircle cx='130' cy='238.2' r='31.9'/%3E%3Ccircle cx='69.4' cy='218.5' r='31.9'/%3E%3Ccircle cx='31.9' cy='166.9' r='31.9'/%3E%3Ccircle cx='31.9' cy='103.2' r='31.9'/%3E%3Ccircle cx='69.4' cy='51.6' r='31.9'/%3E%3C/svg%3E") center / contain no-repeat; }
 .nav__words { position: absolute; left: 50%; transform: translateX(-50%); display: flex; gap: var(--s-6); }
 .nav__words a { font-size: 15px; font-weight: 500; white-space: nowrap; text-decoration: none; color: var(--ink); padding-block: 12px; }
 @media (max-width: 1023px) { .nav__words { display: none; } }
@@ -167,6 +169,11 @@ html.m-enter:not(.m-enter-done) [data-enter] .enter-word > span { transform: tra
 html.m-enter:not(.m-enter-done) [data-enter] .enter-up { opacity: 0; transform: translateY(12px); }
 .enter-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
 .enter-word > span { display: inline-block; will-change: transform; }
+/* the headline's rolling country: every name stacked in one cell (the hidden ones hold the widest width), clipped */
+.roll { display: inline-grid; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+.roll > * { grid-area: 1 / 1; white-space: nowrap; }
+.roll__size { visibility: hidden; }
+.roll__word { display: inline-block; will-change: transform; }
 
 /* ---------------------------------------------------------------- reduced motion: everything rests */
 @media (prefers-reduced-motion: reduce) {
@@ -229,6 +236,18 @@ main > section.hero > .wrap > .hero-text.hero__grid { display: grid; grid-templa
   .split__text, .zk-panel { grid-column: 1 / -1; }
 }
 @media (max-width: 639px) { .zk-panel { padding: var(--s-5); } }
+
+/* ---- the bead states strip (faith, unity, connectivity): one row, as tall as its content */
+main > section#beads { height: auto; min-height: 0; padding: var(--s-8) 0; }
+.beads__states { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); }
+.beads__states li { display: flex; align-items: center; gap: var(--s-3); }
+.beads__states li > span { display: flex; flex-direction: column; font-size: var(--t-small); line-height: 1.35; }
+.beads__states b { font-weight: 500; font-size: var(--t-body); }
+.beads__state { width: 44px; height: 44px; flex: none; }
+@media (max-width: 639px) {
+  main > section#beads { padding: var(--s-7) 0; }
+  .beads__states { grid-template-columns: minmax(0, 1fr); gap: var(--s-4); }
+}
 
 /* ---- FAQ: every answer open (no accordion), rows closed by a 1px rule */
 .faq { margin: 0; }

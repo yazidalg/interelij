@@ -5,12 +5,12 @@ import "@fontsource/dm-mono/500.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "intereliJ: diaspora donation escrow for houses of worship in Indonesia",
+  title: "intereliJ: diaspora donation escrow for houses of worship in Asia Pacific",
   description:
-    "Donations from abroad are held per stage of work, released once 2 of 3 board members approve, then paid in rupiah to the store or contractor.",
+    "Donations from abroad are held per stage of work, released once 2 of 3 board members approve, then paid out in local currency to the store or contractor.",
   openGraph: {
-    title: "intereliJ: diaspora giving for houses of worship",
-    description: "Per-stage escrow on Stellar, 2-of-3 board approval, rupiah payouts through Gaian.",
+    title: "intereliJ: diaspora giving for houses of worship in Asia Pacific",
+    description: "Per-stage escrow on Stellar, 2-of-3 board approval, local-currency payouts (rupiah through Gaian today).",
     type: "website",
     images: ["share.jpg"],
   },

@@ -2,13 +2,22 @@
 
 import * as React from "react";
 import { animate } from "motion";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import NumberFlow from "@number-flow/react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { LIVE_PROGRAM, MAIN_ACTION, PROGRAM, STAGES, STATUS_LABEL, rupiah } from "@/lib/program";
 
-const H1 = "Diaspora giving for houses of worship in Indonesia";
+const H1 = "Diaspora giving for houses of worship in";
+
+// The headline's last words: Asia Pacific, one country at a time, rolling down at a steady pace in random order
+// (never the same twice running). Screen readers get "Asia Pacific" once instead.
+const PLACES = [
+  "Indonesia", "Malaysia", "the Philippines", "Vietnam", "Thailand", "Singapore", "Cambodia",
+  "Timor-Leste", "Japan", "South Korea", "Taiwan", "Australia", "New Zealand", "Fiji",
+];
+const ROLL_MS = 2400;
+const ROLL_AFTER_ENTRANCE_MS = 1400;
 
 /** The hero's entrance (motion.md): the h1 rises line by line out of word masks, then the lead,
  *  the buttons and the proof line fade up 12px; the window settles from .98. Once, on load. */
@@ -56,6 +65,58 @@ function EnterWords({ text }: { text: string }) {
         </React.Fragment>
       ))}
     </>
+  );
+}
+
+/** Rolls the country in place: the next one drops in from above while the last one drops out below. The box keeps
+ *  the widest name's width so the headline never reflows. Pauses under the pointer or when the tab is hidden, and
+ *  rests on the first country under reduced motion. */
+function RollingPlace() {
+  const reduced = useReducedMotion();
+  const [i, setI] = React.useState(0);
+  const [held, setHeld] = React.useState(false);
+  const first = React.useRef(true);
+  React.useEffect(() => {
+    if (reduced || held) return;
+    let tick = 0;
+    const next = () => {
+      if (document.hidden) return;
+      setI((cur) => {
+        let n = cur;
+        while (n === cur) n = Math.floor(Math.random() * PLACES.length);
+        return n;
+      });
+    };
+    const start = window.setTimeout(() => {
+      first.current = false;
+      next();
+      tick = window.setInterval(next, ROLL_MS);
+    }, first.current ? ROLL_AFTER_ENTRANCE_MS : ROLL_MS);
+    return () => {
+      window.clearTimeout(start);
+      window.clearInterval(tick);
+    };
+  }, [reduced, held]);
+  return (
+    <span className="roll" aria-hidden="true" onPointerEnter={() => setHeld(true)} onPointerLeave={() => setHeld(false)}>
+      {PLACES.map((p) => (
+        <span key={p} className="roll__size">
+          {p}
+        </span>
+      ))}
+      <AnimatePresence initial={false}>
+        <motion.span
+          key={PLACES[i]}
+          className="roll__word"
+          initial={{ y: "-105%" }}
+          animate={{ y: "0%" }}
+          exit={{ y: "105%" }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {PLACES[i]}
+        </motion.span>
+      </AnimatePresence>
+    </span>
   );
 }
 
@@ -209,10 +270,16 @@ export function Hero() {
         <div className="hero-text hero__grid">
         <div className="hero-copy">
           <h1 id="hero-h">
-            <EnterWords text={H1} />
+            <EnterWords text={H1} />{" "}
+            <span className="enter-word">
+              <span>
+                <RollingPlace />
+              </span>
+            </span>
+            <span className="sr-only">Asia Pacific</span>
           </h1>
           <p className="lead enter-up">
-            Donations are held per stage of work and released only once 2 of 3 board members approve. The rupiah goes straight to the store or contractor.
+            Donations are held per stage of work and released only once 2 of 3 board members approve. The money is paid out in local currency, straight to the store or contractor.
           </p>
           <div className="enter-up flex flex-wrap gap-3">
             <Button asChild>
