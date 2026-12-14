@@ -87,9 +87,9 @@ export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? "https://app.intereli
 const DEMO_PROGRAM_ID = process.env.NEXT_PUBLIC_DEMO_PROGRAM_ID ?? "rju56dze";
 
 export const MAIN_ACTION = {
-  label: "Register a house of worship",
-  // Stewards sign in with Freighter on this page, then fill in the program form.
-  href: `${APP_URL}/programs/new`,
+  label: "Contribute Now",
+  // The app's start page: donors pick "I want to give", stewards "I'm on a board".
+  href: `${APP_URL}/`,
 };
 
 export const LIVE_PROGRAM = {

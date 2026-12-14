@@ -42,7 +42,7 @@ A few Indonesian terms are kept as they are on the page:
 
 ## Notes
 
-- The main button "Register a house of worship" still points to `mailto:daftar@interelij.example` as a placeholder. Replace it in `src/lib/program.ts` once a real address or form exists.
+- The main button "Contribute Now!" still points to `mailto:daftar@interelij.example` as a placeholder. Replace it in `src/lib/program.ts` once a real address or form exists.
 - `next.config.ts` sets `assetPrefix: "./"` only for builds, so the `out/` folder also works from a sub-folder. It is off in `npm run dev`, where a relative prefix stops the page from hydrating.
 - The city labels on the globe use CSS Anchor Positioning (current Chrome and Edge); other browsers show the globe without them.
 - Every figure in the product windows (program, stages, receipt codes) is display data, not real data.
